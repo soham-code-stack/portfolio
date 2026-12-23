@@ -152,6 +152,9 @@ section{position:relative;z-index:10}
 .plink.demo{color:var(--gold);border:1px solid rgba(201,168,76,.25);padding:.35rem .8rem;transition:all .3s}
 .plink.demo:hover{background:rgba(201,168,76,.1)}
 
+/* ── DEMO NOTES ── */
+.demo-note{max-width:260px;margin-top:10px;text-align:right;font-size:0.75rem;line-height:1.5;opacity:0.55;white-space:normal}
+
 /* ── EDUCATION ── */
 #education{padding:8rem 3rem;background:var(--bg2)}
 .edu-inner{max-width:1300px;margin:0 auto}
@@ -166,6 +169,24 @@ section{position:relative;z-index:10}
 .edu-detail-item:hover::before{opacity:1}
 .edi-label{font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:.3rem}
 .edi-value{font-family:var(--body);font-size:.9rem;color:rgba(245,240,232,.6)}
+
+/* ── EXPERIENCE ── */
+#experience{display:block;width:100%;padding:8rem 3rem;background:var(--bg)}
+#certifications{border-top:1px solid var(--dim)}
+.exp-inner{width:100%;max-width:1300px;margin:0 auto}
+.exp-grid{width:100%;margin-top:4rem;display:grid;grid-template-columns:1fr 1fr;align-items:start;border-top:1px solid var(--dim);padding-top:3rem}
+.exp-col{min-width:0}
+.exp-col:first-child{padding-right:4rem}
+.exp-col:last-child{padding-left:4rem;border-left:1px solid var(--dim)}
+.exp-col-title{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem}
+.exp-item{border-top:1px solid var(--dim);padding:1.75rem 0;display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;transition:padding .4s}
+.exp-item:last-child{border-bottom:1px solid var(--dim)}
+.exp-item:hover{padding-left:1rem}
+.exp-name{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1;color:var(--text);margin-bottom:.5rem;transition:color .4s}
+.exp-item:hover .exp-name{color:var(--gold)}
+.exp-meta{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:.75rem}
+.exp-desc{font-family:var(--serif);font-size:1.05rem;color:rgba(245,240,232,.45);line-height:1.7;max-width:480px}
+.exp-item .plink{white-space:nowrap;padding-top:.3rem}
 
 /* ── CERTS ── */
 #certifications{padding:8rem 3rem;background:var(--bg)}
@@ -210,7 +231,9 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
 
 /* ── MOBILE ── */
 @media(max-width:768px){
-  nav{padding:1.25rem 1.5rem}
+  nav{padding:1rem .75rem;gap:.75rem}
+  .nav-links{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
   #hero{padding:2rem 1.5rem}
   #about,#skills,#projects,#education,#certifications,#contact{padding:5rem 1.5rem}
   .about-grid,.edu-block{grid-template-columns:1fr;gap:3rem}
@@ -218,6 +241,11 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
   .certs-grid{grid-template-columns:1fr 1fr}
   .proj-item{grid-template-columns:40px 1fr;gap:1rem}
   .proj-links{flex-direction:row;align-items:center}
+  #experience{padding:5rem 1.5rem}
+  .exp-grid{grid-template-columns:1fr}
+  .exp-col:first-child{padding-right:0;padding-bottom:3rem}
+  .exp-col:last-child{padding-left:0;border-left:none;border-top:1px solid var(--dim);padding-top:3rem}
+  .exp-item{flex-direction:column;gap:.75rem}
   .contact-row{flex-direction:column;gap:2rem;align-items:flex-start}
   .contact-right{text-align:left}
   footer{flex-direction:column;gap:.5rem;text-align:center}
@@ -250,14 +278,14 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
 
 <!-- ━━━━━━━━━━━━━━ HERO ━━━━━━━━━━━━━━ -->
 <section id="hero">
-  <!-- Liquid-cursor reveal: photo 1 is the base layer, photo 2 reveals through a
-       gooey blob mask that follows the cursor (Lando Norris style hover) -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <filter id="heroGoo" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
@@ -372,32 +400,34 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
       <div class="proj-item" data-proj="1">
         <div class="proj-num">001</div>
         <div class="proj-body">
-          <div class="proj-name">AI Legal Query System</div>
-          <div class="proj-desc">A RAG-based legal assistant answering natural language queries by retrieving Indian legal provisions, IPC sections, constitutional rights and case references from a curated vector knowledge base — delivering context-aware legal responses.</div>
+          <div class="proj-name">RIFT-Real-Time-Esports-Analytics-Dashboard</div>
+          <div class="proj-desc">RIFT goes beyond raw stats: it analyzes your match history to show if you're on a hot streak, if you play worse after losses, and what your win rate would be if you stopped early. Built with React, Express and MongoDB, with JWT auth, server-side caching, and real data from IGDB and esports RSS feeds.</div>
           <div class="proj-tags">
-            <span class="ptag">Python</span><span class="ptag">RAG</span><span class="ptag">Vector DB</span><span class="ptag">NLP</span><span class="ptag">Prompt Engineering</span>
+            <span class="ptag">React</span><span class="ptag">Express</span><span class="ptag">MongoDB</span><span class="ptag">JWT auth</span>
           </div>
         </div>
         <div class="proj-links">
-          <a href="https://github.com/soham-code-stack/AI-Legal-Query-System" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
+          <a href="https://github.com/soham-code-stack/RIFT-Real-Time-Esports-Analytics-Dashboard" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
+          <a href="https://rift-dun-xi.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink demo">Live Demo ↗</a>
         </div>
       </div>
 
       <div class="proj-item" data-proj="2">
         <div class="proj-num">002</div>
         <div class="proj-body">
-          <div class="proj-name">Myntra Clone</div>
-          <div class="proj-desc">A fully responsive frontend clone of the Myntra e-commerce platform — product browsing, search, filtering, wishlist, cart operations and checkout simulation, powered by vanilla JS with client-side persistence.</div>
+          <div class="proj-name">Obsidian Marketplace</div>
+          <div class="proj-desc">A full-stack multi-vendor ecommerce marketplace built to demonstrate real-world engineering depth: JWT auth with token rotation, concurrency-safe inventory management, Meilisearch product search, Stripe payments, and content-based recommendations.</div>
           <div class="proj-tags">
-            <span class="ptag">HTML5</span><span class="ptag">CSS3</span><span class="ptag">JavaScript ES6</span><span class="ptag">Local Storage</span>
+            <span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">Express</span><span class="ptag">MongoDB</span><span class="ptag">Stripe</span>
           </div>
         </div>
         <div class="proj-links">
-          <a href="https://github.com/soham-code-stack/myntra-clone" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
-          <a href="https://soham-code-stack.github.io/myntra-clone/" target="_blank" rel="noopener noreferrer" class="plink demo">Live Demo ↗</a>
+          <a href="https://github.com/soham-code-stack/Obsidian-marketplace" target="_blank" rel="noopener noreferrer" class="plink">GitHub ↗</a>
+          <a href="https://obsidian-marketplace-six.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink demo">Live Demo ↗</a>
+          <p class="demo-note">Note: Hosted on a free tier, so the first load may take up to a minute while the server wakes.</p>
         </div>
       </div>
-
+      
       <div class="proj-item" data-proj="3">
         <div class="proj-num">003</div>
         <div class="proj-body">
@@ -463,11 +493,55 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
   </div>
 </section>
 
+<!-- ━━━━━━━━━━━━━━ EXPERIENCE ━━━━━━━━━━━━━━ -->
+<section id="experience">
+  <div class="exp-inner">
+    <div class="sec-head">
+      <span class="sec-num">05 — Experience</span>
+      <div class="sec-title">BEYOND THE<br/><em>classroom</em></div>
+    </div>
+    <div class="exp-grid gsap-fade">
+
+      <div class="exp-col">
+        <div class="exp-col-title">Internships</div>
+        <div class="exp-item">
+          <div>
+            <div class="exp-name">Summer Research Internship</div>
+            <div class="exp-meta">UEM · June 2026</div>
+            <div class="exp-desc">Researched and developed innovative solutions on the topic of “AI-Based Classroom Attention Monitoring”</div>
+            <div class="exp-desc">Conceptualized an AI-based classroom attention monitoring system to analyse student engagement and teacher behaviour.</div>
+            <div class="exp-desc">Conducted extensive literature reviews to identify research gaps in existing attention monitoring techniques.</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1O7RSsz9Mq_5SRIYuniy_4RXTAeSlKeN6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="plink">Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="exp-col">
+        <div class="exp-col-title">Hackathons</div>
+        <div class="exp-item">
+          <div>
+            <div class="exp-name">Codestar 30 Hackathon</div>
+            <div class="exp-meta">2026</div>
+          </div>
+          <a href="https://drive.google.com/file/d/16tfRd2lWA_XX3mh0Dw6AeCpOQHLIjSFZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="plink">Certificate ↗</a>
+        </div>
+        <div class="exp-item">
+          <div>
+            <div class="exp-name">Adobe Hackathon</div>
+            <div class="exp-meta">2026</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1TvlBNdvK0h8Usy4d3sb-lfNeQgiIvPkn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="plink">Certificate ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ━━━━━━━━━━━━━━ CERTIFICATIONS ━━━━━━━━━━━━━━ -->
 <section id="certifications">
   <div class="certs-inner">
     <div class="sec-head">
-      <span class="sec-num">05 — Certifications</span>
+      <span class="sec-num">06 — Certifications</span>
       <div class="sec-title">CREDENTIALS &<br/><em>recognition</em></div>
     </div>
     <div class="certs-grid gsap-fade">
@@ -540,7 +614,7 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
     </div>
     <div class="contact-row gsap-fade">
       <div class="contact-links-grid">
-        <a href="mailto:sohambishnu2006@email.com" class="clink">
+        <a href="mailto:sohambishnu2006@gmail.com" class="clink">
           <div class="clink-box">✉</div>
           <span class="clink-label">Email</span>
         </a>
@@ -563,7 +637,7 @@ footer span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(
       </div>
       <div class="contact-right">
         <div class="contact-avail">Open to opportunities</div>
-        <div class="contact-email">sohambishnu2006@email.com</div>
+        <div class="contact-email">sohambishnu2006@gmail.com</div>
       </div>
     </div>
   </div>
